@@ -37,4 +37,22 @@ clf_reburned_version=1.0.0
 ```
 
 # Data Generation
-todo
+```java
+public class ReburnedProvider extends LiquidFuelProvider {
+    public ReburnedProvider(PackOutput output) {
+        super(output, MyMod.MOD_ID);
+    }
+
+    @Override
+    protected void generate() {
+        add(MyFluids.POOR_MAGIC)
+                // How long 1 mB lasts in ticks
+                .burnTime(30);
+
+        add(MyFluids.MEDIUM_DIRT)
+                .burnTime(20)
+                .superHeats() // This fluid makes the blaze burner super heat
+                .consumedPerTick(12); // On every tick burned, 12 mB of this fluid is consumed
+    }
+}
+```
